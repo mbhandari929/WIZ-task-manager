@@ -1,0 +1,51 @@
+{% set task_table_tasks = tasks %}
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>タスク管理</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="app-layout">
+        {% include "components/_sidebar.html" %}
+
+        <main class="main-content" id="dashboard">
+            {% include "components/_topbar.html" %}
+
+            {% include "components/_task_summary.html" %}
+
+            <div id="kanban">
+                {% include "components/_kanban_board.html" %}
+            </div>
+
+            <div id="calendar">
+                {% include "components/_task_calendar.html" %}
+            </div>
+
+            {% include "components/_today_tasks.html" %}
+            {% include "components/_upcoming_deadlines.html" %}
+            {% include "components/_recent_activity.html" %}
+
+            <section id="add-task">
+                <h2>タスク追加</h2>
+
+                <form method="POST" action="{{ url_for('tasks.create_task') }}">
+                    {% include "components/forms/_csrf_token.html" %}
+                    {% include "_task_form_fields.html" %}
+                    <button type="submit">タスクを追加</button>
+                </form>
+            </section>
+
+            <section id="task-list">
+                <h2>タスク一覧</h2>
+
+                {% include "components/_task_filters.html" %}
+                {% include "components/_task_table.html" %}
+            </section>
+        </main>
+    </div>
+</body>
+</html>

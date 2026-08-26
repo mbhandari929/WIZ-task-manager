@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+    <title>ユーザー管理 | タスク管理</title>
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+</head>
+
+<body>
+    <div class="app-layout">
+        {% include "components/_sidebar.html" %}
+
+        <main class="main-content admin-page">
+            {% include "components/admin/_admin_header.html" %}
+            {% include "components/admin/_admin_messages.html" %}
+            {% include "components/admin/_admin_summary.html" %}
+            {% include "components/admin/_admin_permissions.html" %}
+            {% include "components/admin/_create_user_form.html" %}
+            {% include "components/admin/_user_table.html" %}
+        </main>
+    </div>
+</body>
+</html>

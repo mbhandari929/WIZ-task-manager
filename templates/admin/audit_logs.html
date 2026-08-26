@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>監査ログ | タスク管理</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="app-layout">
+        {% include "components/_sidebar.html" %}
+
+        <main class="main-content admin-page">
+            <header class="admin-header">
+                <div>
+                    <p class="admin-header-label">Audit trail</p>
+                    <h1>監査ログ</h1>
+                    <p>重要な更新操作を最新200件まで確認できます。</p>
+                </div>
+                <a href="{{ url_for('tasks.task_list') }}" class="admin-back-link">← ダッシュボードへ</a>
+            </header>
+
+            <section class="admin-users-section">
+                <div class="admin-table-wrapper">
+                    <table class="admin-user-table admin-audit-table">
+                        <thead>
+                            <tr>
+                                <th>日時（JST）</th>
+                                <th>ユーザー</th>
+                                <th>操作</th>
+                                <th>Method</th>
+                                <th>Path</th>
+                                <th>Status</th>
+                                <th>IP</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for audit_log in audit_logs %}
+                                <tr>
+                                    <td>{{ audit_log.created_at|format_app_datetime }}</td>
+                                    <td>{{ audit_log.user.name if audit_log.user else '-' }}</td>
+                                    <td><strong>{{ audit_log.action }}</strong></td>
+                                    <td>{{ audit_log.method }}</td>
+                                    <td><code>{{ audit_log.path }}</code></td>
+                                    <td>{{ audit_log.status_code }}</td>
+                                    <td>{{ audit_log.ip_address or '-' }}</td>
+                                </tr>
+                            {% else %}
+                                <tr>
+                                    <td colspan="7">監査ログはまだありません。</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

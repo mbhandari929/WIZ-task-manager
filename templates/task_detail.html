@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+    <title>{{ task.title }} | タスク詳細</title>
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+</head>
+
+<body>
+    <div class="app-layout">
+        {% include "components/_sidebar.html" %}
+
+        <main class="main-content task-detail-page">
+            {% include "components/tasks/_task_detail_header.html" %}
+            {% include "components/tasks/_task_detail_card.html" %}
+            {% include "components/comments/_comment_section.html" %}
+        </main>
+    </div>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ログイン | タスク管理</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="auth-page">
+    <main class="auth-container">
+        <section class="auth-card">
+            {% include "components/auth/_auth_brand.html" %}
+
+            <div class="auth-form-panel">
+                <div class="auth-heading">
+                    <p class="auth-eyebrow">Welcome back</p>
+                    <h1>ログイン</h1>
+                    <p>アカウント情報を入力してください。</p>
+                </div>
+
+                {% include "components/auth/_auth_messages.html" %}
+                {% include "components/auth/_login_form.html" %}
+            </div>
+        </section>
+    </main>
+</body>
+</html>

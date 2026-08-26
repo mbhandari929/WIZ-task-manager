@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+    <title>アクセス権限がありません</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+</head>
+
+<body class="permission-error-body">
+    <main class="permission-error-page">
+        <section class="permission-error-card">
+            <p class="permission-error-code">
+                403
+            </p>
+
+            <h1>アクセス権限がありません</h1>
+
+            <p>
+                このタスクを編集または削除する権限がありません。
+            </p>
+
+            <a href="{{ url_for('tasks.task_list') }}">
+                ダッシュボードに戻る
+            </a>
+        </section>
+    </main>
+</body>
+</html>

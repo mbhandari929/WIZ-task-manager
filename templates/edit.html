@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+    <title>タスク編集</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+</head>
+
+<body class="edit-page-body">
+    <main class="edit-page">
+        <section class="edit-card">
+            <div class="edit-card-header">
+                <p class="edit-card-label">
+                    TASK EDIT
+                </p>
+
+                <h1>タスク編集</h1>
+
+                <p>
+                    タスクの担当者、期限、進捗を更新できます。
+                </p>
+            </div>
+
+            <form
+                class="edit-task-form"
+                method="POST"
+                action="{{ url_for('tasks.edit_task', task_id=task.id) }}"
+            >
+                {% include "components/forms/_csrf_token.html" %}
+                {% include "_task_form_fields.html" %}
+
+                <div class="edit-actions">
+                    <button
+                        class="edit-save-button"
+                        type="submit"
+                    >
+                        更新する
+                    </button>
+
+                    <a
+                        class="edit-cancel-button"
+                        href="{{ url_for('tasks.task_list') }}"
+                    >
+                        キャンセル
+                    </a>
+                </div>
+            </form>
+        </section>
+    </main>
+</body>
+</html>
