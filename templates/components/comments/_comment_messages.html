@@ -1,0 +1,23 @@
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        <div class="comment-messages">
+            {% for category, message in messages %}
+                <div
+                    class="comment-message comment-message-{{ category }}"
+                    role="status"
+                >
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endwith %}
+
+{% if comment_error is defined and comment_error %}
+    <div
+        class="comment-message comment-message-error"
+        role="alert"
+    >
+        {{ comment_error }}
+    </div>
+{% endif %}

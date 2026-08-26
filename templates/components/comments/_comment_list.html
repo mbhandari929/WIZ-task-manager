@@ -1,0 +1,14 @@
+<div class="comment-list">
+    {% if comments %}
+        {% for comment in comments %}
+            {% include "components/comments/_comment_item.html" %}
+        {% endfor %}
+    {% else %}
+        <div class="comment-empty">
+            <strong>コメントはまだありません</strong>
+            <span>
+                最初のコメントを追加してください。
+            </span>
+        </div>
+    {% endif %}
+</div>

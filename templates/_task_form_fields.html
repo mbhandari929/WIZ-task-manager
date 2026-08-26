@@ -1,0 +1,96 @@
+{% set current_task = task if task is defined else none %}
+
+<div class="task-field">
+    <label for="title">タイトル</label>
+    <input
+        type="text"
+        id="title"
+        name="title"
+        maxlength="200"
+        value="{{ current_task.title if current_task else '' }}"
+        required
+    >
+</div>
+
+<div class="task-field">
+    <label for="description">説明</label>
+    <textarea
+        id="description"
+        name="description"
+    >{{ current_task.description or '' if current_task else '' }}</textarea>
+</div>
+
+{% include "components/tasks/_assignee_select.html" %}
+
+<div class="task-field">
+    <label for="task-priority">優先度</label>
+
+    <select
+        id="task-priority"
+        name="priority"
+    >
+        <option
+            value="Low"
+            {% if current_task and current_task.priority == "Low" %}selected{% endif %}
+        >
+            低
+        </option>
+
+        <option
+            value="Medium"
+            {% if not current_task or current_task.priority == "Medium" %}selected{% endif %}
+        >
+            中
+        </option>
+
+        <option
+            value="High"
+            {% if current_task and current_task.priority == "High" %}selected{% endif %}
+        >
+            高
+        </option>
+    </select>
+</div>
+
+<div class="task-field">
+    <label for="task-status">
+        ステータス
+    </label>
+
+    <select
+        id="task-status"
+        name="status"
+    >
+        <option
+            value="Pending"
+            {% if not current_task or current_task.status == "Pending" %}selected{% endif %}
+        >
+            未着手
+        </option>
+
+        <option
+            value="In Progress"
+            {% if current_task and current_task.status == "In Progress" %}selected{% endif %}
+        >
+            進行中
+        </option>
+
+        <option
+            value="Done"
+            {% if current_task and current_task.status == "Done" %}selected{% endif %}
+        >
+            完了
+        </option>
+    </select>
+</div>
+
+<div class="task-field">
+    <label for="due_date">期限</label>
+
+    <input
+        type="date"
+        id="due_date"
+        name="due_date"
+        value="{% if current_task and current_task.due_date %}{{ current_task.due_date.strftime('%Y-%m-%d') }}{% endif %}"
+    >
+</div>

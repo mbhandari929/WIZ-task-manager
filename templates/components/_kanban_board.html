@@ -1,0 +1,59 @@
+<section class="kanban-section">
+    <h2>カンバンボード</h2>
+
+    {% set kanban_columns = [
+        ("Pending", "未着手"),
+        ("In Progress", "進行中"),
+        ("Done", "完了")
+    ] %}
+
+    <div class="kanban-board">
+        {% for status_key, status_label in kanban_columns %}
+            <section class="kanban-column">
+                <header class="kanban-column-header">
+                    <h3>{{ status_label }}</h3>
+                    <span>{{ kanban_tasks[status_key] | length }}</span>
+                </header>
+
+                <div class="kanban-task-list">
+                    {% for task in kanban_tasks[status_key] %}
+                        <article class="kanban-card">
+                            <h4>
+                                {% include "components/tasks/_task_detail_link.html" %}
+                            </h4>
+
+                            <p>
+                                担当者:
+                                {{ task.assignee }}
+                            </p>
+
+                            <p>
+                                優先度:
+                                {% if task.priority == "Low" %}
+                                    低
+                                {% elif task.priority == "Medium" %}
+                                    中
+                                {% elif task.priority == "High" %}
+                                    高
+                                {% endif %}
+                            </p>
+
+                            <p>
+                                期限:
+                                {% if task.due_date %}
+                                    {{ task.due_date.strftime("%Y-%m-%d") }}
+                                {% else %}
+                                    -
+                                {% endif %}
+                            </p>
+
+                            {% include "components/tasks/_task_edit_link.html" %}
+                        </article>
+                    {% else %}
+                        <p>タスクはありません。</p>
+                    {% endfor %}
+                </div>
+            </section>
+        {% endfor %}
+    </div>
+</section>

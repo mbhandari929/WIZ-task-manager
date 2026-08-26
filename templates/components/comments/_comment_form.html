@@ -1,0 +1,28 @@
+<form
+    method="POST"
+    action="{{ url_for('comments.add_comment', task_id=task.id) }}"
+    class="comment-form"
+>
+    {% include "components/forms/_csrf_token.html" %}
+
+    <label for="comment-content">
+        コメントを追加
+    </label>
+
+    <textarea
+        id="comment-content"
+        name="content"
+        maxlength="1000"
+        rows="5"
+        placeholder="コメントを入力してください。"
+        required
+    >{{ comment_form_content if comment_form_content is defined else '' }}</textarea>
+
+    <div class="comment-form-footer">
+        <span>最大1000文字</span>
+
+        <button type="submit">
+            送信
+        </button>
+    </div>
+</form>

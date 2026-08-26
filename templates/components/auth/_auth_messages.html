@@ -1,0 +1,22 @@
+{% if error_message %}
+    <div class="auth-message auth-message-error" role="alert">
+        {{ error_message }}
+    </div>
+{% endif %}
+
+{% if success_message %}
+    <div class="auth-message auth-message-success" role="status">
+        {{ success_message }}
+    </div>
+{% endif %}
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+        <div
+            class="auth-message auth-message-{{ 'error' if category == 'error' else 'success' }}"
+            role="status"
+        >
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endwith %}

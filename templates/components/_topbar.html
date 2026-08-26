@@ -1,0 +1,17 @@
+<header class="topbar">
+    <div>
+        <p class="topbar-label">Dashboard</p>
+        <h1>タスク管理</h1>
+
+        <p class="topbar-description">
+            チームのタスクを管理・確認できます。
+        </p>
+    </div>
+
+    <a
+        href="{{ url_for('tasks.task_list', section='add-task') }}#add-task"
+        class="topbar-add-button"
+    >
+        ＋ 新規タスク
+    </a>
+</header>

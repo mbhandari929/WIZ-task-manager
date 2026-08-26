@@ -1,0 +1,87 @@
+{% if task_table_tasks %}
+    <table>
+        <thead>
+            <tr>
+                <th>タイトル</th>
+                <th>担当者</th>
+                <th>優先度</th>
+                <th>ステータス</th>
+                <th>期限</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for task in task_table_tasks %}
+                <tr>
+                    <td class="task-title-cell">
+                        {% include "components/tasks/_task_detail_link.html" %}
+
+                        <span class="task-comment-count">
+                            {{ task.comments|length }} コメント
+                        </span>
+                    </td>
+                    <td>{{ task.assignee }}</td>
+
+                    <td>
+                        {% if task.priority == "Low" %}
+                            低
+                        {% elif task.priority == "Medium" %}
+                            中
+                        {% elif task.priority == "High" %}
+                            高
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {% if task.status == "Pending" %}
+                            未着手
+                        {% elif task.status == "In Progress" %}
+                            進行中
+                        {% elif task.status == "Done" %}
+                            完了
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {% if task.due_date %}
+                            {{ task.due_date.strftime("%Y-%m-%d") }}
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {% if can_manage_task(current_user, task) %}
+                            <a
+                                href="{{ url_for('tasks.edit_task', task_id=task.id) }}"
+                            >
+                                編集
+                            </a>
+
+                            <form
+                                method="POST"
+                                action="{{ url_for('tasks.delete_task', task_id=task.id) }}"
+                                class="task-delete-form"
+                            >
+                                {% include "components/forms/_csrf_token.html" %}
+                                <button type="submit">
+                                    削除
+                                </button>
+                            </form>
+                        {% else %}
+                            <span class="permission-read-only">
+                                閲覧のみ
+                            </span>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <div>
+        <h3>タスクはまだありません</h3>
+        <p>最初のタスクを追加してください。</p>
+    </div>
+{% endif %}

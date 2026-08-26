@@ -1,0 +1,91 @@
+<section class="task-detail-card">
+    <div class="task-detail-description">
+        <p class="task-detail-section-label">
+            DESCRIPTION
+        </p>
+
+        <h2>タスク内容</h2>
+
+        {% if task.description %}
+            <p>{{ task.description }}</p>
+        {% else %}
+            <p class="task-detail-empty">
+                説明は登録されていません。
+            </p>
+        {% endif %}
+    </div>
+
+    <dl class="task-detail-grid">
+        <div>
+            <dt>担当者</dt>
+            <dd>{{ task.assignee }}</dd>
+        </div>
+
+        <div>
+            <dt>作成者</dt>
+            <dd>
+                {% if task.created_by_user %}
+                    {{ task.created_by_user.name }}
+                {% else %}
+                    -
+                {% endif %}
+            </dd>
+        </div>
+
+        <div>
+            <dt>優先度</dt>
+            <dd>
+                {% if task.priority == "Low" %}
+                    低
+                {% elif task.priority == "Medium" %}
+                    中
+                {% else %}
+                    高
+                {% endif %}
+            </dd>
+        </div>
+
+        <div>
+            <dt>ステータス</dt>
+            <dd>
+                {% if task.status == "Pending" %}
+                    未着手
+                {% elif task.status == "In Progress" %}
+                    進行中
+                {% else %}
+                    完了
+                {% endif %}
+            </dd>
+        </div>
+
+        <div>
+            <dt>期限</dt>
+            <dd>
+                {% if task.due_date %}
+                    {{ task.due_date.strftime("%Y-%m-%d") }}
+                {% else %}
+                    -
+                {% endif %}
+            </dd>
+        </div>
+
+        <div>
+            <dt>コメント</dt>
+            <dd>{{ comments|length }} 件</dd>
+        </div>
+
+        <div>
+            <dt>作成日時</dt>
+            <dd>
+                {{ task.created_at|format_app_datetime }}
+            </dd>
+        </div>
+
+        <div>
+            <dt>最終更新</dt>
+            <dd>
+                {{ task.updated_at|format_app_datetime }}
+            </dd>
+        </div>
+    </dl>
+</section>

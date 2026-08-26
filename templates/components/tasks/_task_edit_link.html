@@ -1,0 +1,5 @@
+{% if can_manage_task(current_user, task) %}
+    <a href="{{ url_for('tasks.edit_task', task_id=task.id) }}">
+        編集
+    </a>
+{% endif %}

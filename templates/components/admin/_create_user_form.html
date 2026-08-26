@@ -1,0 +1,40 @@
+<section class="admin-users-section">
+    <div class="admin-section-heading">
+        <p>CREATE USER</p>
+        <h2>社員アカウント作成</h2>
+    </div>
+
+    <form
+        method="POST"
+        action="{{ url_for('admin.create_user_account') }}"
+        class="admin-create-user-form"
+    >
+        {% include "components/forms/_csrf_token.html" %}
+
+        <div>
+            <label for="admin-user-name">名前</label>
+            <input id="admin-user-name" type="text" name="name" maxlength="100" required>
+        </div>
+
+        <div>
+            <label for="admin-user-email">メールアドレス</label>
+            <input id="admin-user-email" type="email" name="email" maxlength="120" required>
+        </div>
+
+        <div>
+            <label for="admin-user-password">初期パスワード</label>
+            <input id="admin-user-password" type="password" name="password" minlength="10" maxlength="128" required>
+            <small>英大文字・英小文字・数字を含む10文字以上</small>
+        </div>
+
+        <div>
+            <label for="admin-user-role">ロール</label>
+            <select id="admin-user-role" name="role">
+                <option value="Member" selected>Member</option>
+                <option value="Admin">Admin</option>
+            </select>
+        </div>
+
+        <button type="submit">アカウントを作成</button>
+    </form>
+</section>

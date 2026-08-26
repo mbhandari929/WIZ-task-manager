@@ -1,0 +1,22 @@
+<section
+    class="comment-section"
+    id="comments"
+>
+    <div class="comment-section-header">
+        <div>
+            <p class="task-detail-section-label">
+                TEAM DISCUSSION
+            </p>
+
+            <h2>コメント</h2>
+        </div>
+
+        <span class="comment-total">
+            {{ comments|length }} 件
+        </span>
+    </div>
+
+    {% include "components/comments/_comment_messages.html" %}
+    {% include "components/comments/_comment_list.html" %}
+    {% include "components/comments/_comment_form.html" %}
+</section>

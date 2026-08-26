@@ -1,0 +1,56 @@
+<article
+    class="comment-item"
+    id="comment-{{ comment.id }}"
+>
+    <header class="comment-item-header">
+        <div class="comment-author">
+            <span class="comment-avatar">
+                {% if comment.author %}
+                    {{ comment.author.name[:1]|upper }}
+                {% else %}
+                    -
+                {% endif %}
+            </span>
+
+            <div>
+                <strong>
+                    {% if comment.author %}
+                        {{ comment.author.name }}
+                    {% else %}
+                        削除済みユーザー
+                    {% endif %}
+                </strong>
+
+                {% if comment.author %}
+                    <span
+                        class="comment-role comment-role-{{ comment.author.role|lower }}"
+                    >
+                        {{ comment.author.role }}
+                    </span>
+                {% endif %}
+            </div>
+        </div>
+
+        <time datetime="{{ comment.created_at.isoformat() }}">
+            {{ comment.created_at|format_app_datetime }}
+        </time>
+    </header>
+
+    <p class="comment-content">
+        {{ comment.content }}
+    </p>
+
+    {% if can_delete_comment(current_user, comment) %}
+        <form
+            method="POST"
+            action="{{ url_for('comments.remove_comment', comment_id=comment.id) }}"
+            class="comment-delete-form"
+        >
+            {% include "components/forms/_csrf_token.html" %}
+
+            <button type="submit">
+                コメントを削除
+            </button>
+        </form>
+    {% endif %}
+</article>

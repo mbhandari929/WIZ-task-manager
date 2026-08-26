@@ -1,0 +1,42 @@
+<section class="recent-activity">
+    <header>
+        <h2>最近の更新</h2>
+    </header>
+
+    {% if recent_activity %}
+        <ul>
+            {% for task in recent_activity %}
+                <li>
+                    <strong>
+                        {% include "components/tasks/_task_detail_link.html" %}
+                    </strong>
+
+                    <span>
+                        担当者: {{ task.assignee }}
+                    </span>
+
+                    <span>
+                        {% if task.status == "Pending" %}
+                            未着手
+                        {% elif task.status == "In Progress" %}
+                            進行中
+                        {% elif task.status == "Done" %}
+                            完了
+                        {% endif %}
+                    </span>
+
+                    {% if task.updated_at %}
+                        <span>
+                            更新:
+                            {{ task.updated_at|format_app_datetime }}
+                        </span>
+                    {% endif %}
+
+                    {% include "components/tasks/_task_edit_link.html" %}
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>最近の更新はありません。</p>
+    {% endif %}
+</section>

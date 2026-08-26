@@ -1,0 +1,39 @@
+<form
+    method="POST"
+    action="{{ url_for('auth.login') }}"
+    class="auth-form"
+>
+    {% include "components/forms/_csrf_token.html" %}
+    <div class="auth-field">
+        <label for="login-email">メールアドレス</label>
+        <input
+            id="login-email"
+            type="email"
+            name="email"
+            value="{{ form_values.get('email', '') if form_values else '' }}"
+            autocomplete="email"
+            maxlength="120"
+            required
+        >
+    </div>
+
+    <div class="auth-field">
+        <label for="login-password">パスワード</label>
+        <input
+            id="login-password"
+            type="password"
+            name="password"
+            autocomplete="current-password"
+            maxlength="128"
+            required
+        >
+    </div>
+
+    <button type="submit" class="auth-submit-button">
+        ログイン
+    </button>
+
+    <p class="auth-switch-link">
+        アカウントが必要な場合は管理者に依頼してください。
+    </p>
+</form>

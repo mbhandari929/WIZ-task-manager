@@ -1,0 +1,77 @@
+<section class="admin-users-section">
+    <div class="admin-section-heading">
+        <p>USER LIST</p>
+        <h2>登録ユーザー</h2>
+    </div>
+
+    {% if users %}
+        <div class="admin-table-wrapper">
+            <table class="admin-user-table">
+                <thead>
+                    <tr>
+                        <th>ユーザー</th>
+                        <th>メールアドレス</th>
+                        <th>ロール</th>
+                        <th>状態</th>
+                        <th>作成タスク</th>
+                        <th>担当タスク</th>
+                        <th>登録日</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for user in users %}
+                        <tr>
+                            <td>
+                                <div class="admin-user-identity">
+                                    <span class="admin-user-avatar">
+                                        {{ user.name[:1]|upper }}
+                                    </span>
+
+                                    <strong>
+                                        {{ user.name }}
+                                    </strong>
+                                </div>
+                            </td>
+
+                            <td>{{ user.email }}</td>
+
+                            <td>
+                                <span
+                                    class="admin-role-badge admin-role-{{ user.role|lower }}"
+                                >
+                                    {{ user.role }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <span class="admin-status-badge admin-status-{{ 'active' if user.is_active else 'inactive' }}">
+                                    {{ '有効' if user.is_active else '無効' }}
+                                </span>
+                            </td>
+
+                            <td>
+                                {{ user.created_tasks|length }}
+                            </td>
+
+                            <td>
+                                {{ user.assigned_tasks|length }}
+                            </td>
+
+                            <td>
+                                {{ user.created_at|format_app_datetime("%Y-%m-%d") }}
+                            </td>
+
+                            <td>
+                                {% include "components/admin/_role_form.html" %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p>登録ユーザーはいません。</p>
+    {% endif %}
+</section>

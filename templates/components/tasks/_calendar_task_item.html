@@ -1,0 +1,12 @@
+<a
+    class="calendar-task"
+    href="{{ url_for('tasks.task_detail', task_id=task.id) }}"
+>
+    <span>{{ task.title }}</span>
+
+    {% if task.comments %}
+        <small class="calendar-comment-count">
+            {{ task.comments|length }}
+        </small>
+    {% endif %}
+</a>

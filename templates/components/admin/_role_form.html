@@ -1,0 +1,64 @@
+<div class="admin-user-actions">
+    {% if user.id == current_user.id %}
+        <span class="admin-current-user">
+            現在のユーザー
+        </span>
+    {% else %}
+    <form
+        method="POST"
+        action="{{ url_for('admin.update_role', user_id=user.id) }}"
+        class="admin-role-form"
+    >
+        {% include "components/forms/_csrf_token.html" %}
+
+        <label
+            for="role-{{ user.id }}"
+            class="sr-only"
+        >
+            ロール
+        </label>
+
+        <select
+            id="role-{{ user.id }}"
+            name="role"
+        >
+            <option
+                value="Member"
+                {% if user.role == "Member" %}selected{% endif %}
+            >
+                Member
+            </option>
+
+            <option
+                value="Admin"
+                {% if user.role == "Admin" %}selected{% endif %}
+            >
+                Admin
+            </option>
+        </select>
+
+        <button type="submit">
+            変更
+        </button>
+    </form>
+
+        <form
+            method="POST"
+            action="{{ url_for('admin.update_status', user_id=user.id) }}"
+            class="admin-status-form"
+        >
+            {% include "components/forms/_csrf_token.html" %}
+            <input type="hidden" name="is_active" value="{{ '0' if user.is_active else '1' }}">
+            <button type="submit" class="{{ 'is-danger' if user.is_active else 'is-success' }}">
+                {{ '無効化' if user.is_active else '有効化' }}
+            </button>
+        </form>
+    {% endif %}
+
+    <a
+        href="{{ url_for('admin.reset_password', user_id=user.id) }}"
+        class="admin-reset-link"
+    >
+        パスワード再設定
+    </a>
+</div>

@@ -1,0 +1,91 @@
+{% from "components/brand/_wiz_logo.html" import wiz_logo %}
+
+<aside class="sidebar">
+    <div class="sidebar-brand">
+        {{ wiz_logo(
+            theme="light",
+            show_name=False,
+            compact=True
+        ) }}
+
+        <div class="brand-text">
+            <strong>株式会社WIZ</strong>
+            <span>社内タスク管理システム</span>
+        </div>
+    </div>
+
+    <nav class="sidebar-nav">
+        <a
+            href="{{ url_for('tasks.task_list', section='dashboard') }}#dashboard"
+            class="sidebar-link{% if active_section == 'dashboard' %} active{% endif %}"
+        >
+            <span class="sidebar-icon">⌂</span>
+            <span>ダッシュボード</span>
+        </a>
+
+        <a
+            href="{{ url_for('tasks.task_list', section='kanban') }}#kanban"
+            class="sidebar-link{% if active_section == 'kanban' %} active{% endif %}"
+        >
+            <span class="sidebar-icon">▦</span>
+            <span>カンバン</span>
+        </a>
+
+        <a
+            href="{{ url_for('tasks.task_list', section='calendar') }}#calendar"
+            class="sidebar-link{% if active_section == 'calendar' %} active{% endif %}"
+        >
+            <span class="sidebar-icon">▣</span>
+            <span>カレンダー</span>
+        </a>
+
+        <a
+            href="{{ url_for('tasks.task_list', section='task-list') }}#task-list"
+            class="sidebar-link{% if active_section == 'task-list' %} active{% endif %}"
+        >
+            <span class="sidebar-icon">☷</span>
+            <span>タスク一覧</span>
+        </a>
+
+        <a
+            href="{{ url_for('tasks.task_list', section='add-task') }}#add-task"
+            class="sidebar-link{% if active_section == 'add-task' %} active{% endif %}"
+        >
+            <span class="sidebar-icon">＋</span>
+            <span>タスク追加</span>
+        </a>
+
+        {% if current_user and current_user.role == "Admin" %}
+            <a
+                href="{{ url_for('admin.user_list') }}"
+                class="sidebar-link{% if active_section == 'users' %} active{% endif %}"
+            >
+                <span class="sidebar-icon">◎</span>
+                <span>ユーザー管理</span>
+            </a>
+
+            <a
+                href="{{ url_for('admin.audit_logs') }}"
+                class="sidebar-link{% if active_section == 'audit-logs' %} active{% endif %}"
+            >
+                <span class="sidebar-icon">◷</span>
+                <span>監査ログ</span>
+            </a>
+        {% endif %}
+    </nav>
+
+    {% include "components/auth/_user_menu.html" %}
+
+    <div class="sidebar-footer">
+        {{ wiz_logo(
+            theme="light",
+            show_name=False,
+            compact=True
+        ) }}
+
+        <div>
+            <strong>株式会社WIZ</strong>
+            <span>Internal Task System</span>
+        </div>
+    </div>
+</aside>

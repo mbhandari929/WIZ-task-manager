@@ -1,0 +1,28 @@
+{% if current_user %}
+    <div class="sidebar-user">
+        <div class="sidebar-user-avatar" aria-hidden="true">
+            {{ current_user.name[:1] | upper }}
+        </div>
+
+        <div class="sidebar-user-details">
+            <strong>{{ current_user.name }}</strong>
+            <span>{{ current_user.role }}</span>
+        </div>
+
+        <form method="POST" action="{{ url_for('auth.logout') }}">
+            {% include "components/forms/_csrf_token.html" %}
+            <input type="hidden" name="_web" value="1">
+
+            <button type="submit" class="sidebar-logout-button">
+                ログアウト
+            </button>
+        </form>
+
+        <a
+            href="{{ url_for('auth.change_password') }}"
+            class="sidebar-password-link"
+        >
+            パスワード変更
+        </a>
+    </div>
+{% endif %}

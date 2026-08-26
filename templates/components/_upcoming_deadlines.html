@@ -1,0 +1,40 @@
+<section class="upcoming-deadlines">
+    <header>
+        <h2>期限間近</h2>
+    </header>
+
+    {% if upcoming_deadlines %}
+        <ul>
+            {% for task in upcoming_deadlines %}
+                <li>
+                    <strong>
+                        {% include "components/tasks/_task_detail_link.html" %}
+                    </strong>
+
+                    <span>
+                        担当者: {{ task.assignee }}
+                    </span>
+
+                    <span>
+                        期限:
+                        {{ task.due_date.strftime("%Y-%m-%d") }}
+                    </span>
+
+                    <span>
+                        {% if task.priority == "Low" %}
+                            優先度: 低
+                        {% elif task.priority == "Medium" %}
+                            優先度: 中
+                        {% elif task.priority == "High" %}
+                            優先度: 高
+                        {% endif %}
+                    </span>
+
+                    {% include "components/tasks/_task_edit_link.html" %}
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>7日以内に期限を迎えるタスクはありません。</p>
+    {% endif %}
+</section>

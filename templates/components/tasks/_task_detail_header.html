@@ -1,0 +1,31 @@
+<header class="task-detail-header">
+    <div>
+        <p class="task-detail-label">
+            TASK DETAIL
+        </p>
+
+        <h1>{{ task.title }}</h1>
+
+        <p>
+            タスク情報とチームのコメントを確認できます。
+        </p>
+    </div>
+
+    <div class="task-detail-actions">
+        <a
+            href="{{ url_for('tasks.task_list') }}"
+            class="task-detail-back"
+        >
+            ← ダッシュボード
+        </a>
+
+        {% if can_manage_task(current_user, task) %}
+            <a
+                href="{{ url_for('tasks.edit_task', task_id=task.id) }}"
+                class="task-detail-edit"
+            >
+                タスクを編集
+            </a>
+        {% endif %}
+    </div>
+</header>

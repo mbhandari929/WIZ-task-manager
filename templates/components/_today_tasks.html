@@ -1,0 +1,35 @@
+<section class="today-tasks">
+    <header>
+        <h2>今日のタスク</h2>
+    </header>
+
+    {% if today_tasks %}
+        <ul>
+            {% for task in today_tasks %}
+                <li>
+                    <strong>
+                        {% include "components/tasks/_task_detail_link.html" %}
+                    </strong>
+
+                    <span>
+                        担当者: {{ task.assignee }}
+                    </span>
+
+                    <span>
+                        {% if task.status == "Pending" %}
+                            未着手
+                        {% elif task.status == "In Progress" %}
+                            進行中
+                        {% elif task.status == "Done" %}
+                            完了
+                        {% endif %}
+                    </span>
+
+                    {% include "components/tasks/_task_edit_link.html" %}
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>今日が期限のタスクはありません。</p>
+    {% endif %}
+</section>

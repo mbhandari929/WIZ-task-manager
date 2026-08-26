@@ -1,0 +1,36 @@
+{% set selected_assignee_id = current_task.assignee_id if current_task else none %}
+
+<div class="task-field">
+    <label for="assignee_id">担当者</label>
+
+    <select
+        id="assignee_id"
+        name="assignee_id"
+        required
+    >
+        <option value="">
+            担当者を選択してください
+        </option>
+
+        {% for user in users %}
+            <option
+                value="{{ user.id }}"
+                {% if
+                    selected_assignee_id == user.id
+                    or (
+                        not current_task
+                        and users|length == 1
+                    )
+                %}selected{% endif %}
+            >
+                {{ user.name }}（{{ user.role }}）
+            </option>
+        {% endfor %}
+    </select>
+
+    {% if not users %}
+        <p class="task-field-message">
+            登録済みのユーザーがいません。
+        </p>
+    {% endif %}
+</div>

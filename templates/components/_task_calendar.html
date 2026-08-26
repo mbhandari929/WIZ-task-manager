@@ -1,0 +1,81 @@
+<section class="task-calendar">
+
+    <header class="task-calendar-header">
+
+        <div class="calendar-title">
+            <h2>カレンダー</h2>
+            <p>タスク予定を確認できます</p>
+        </div>
+
+        <div class="calendar-month">
+            {{ calendar_data.year }}年{{ calendar_data.month }}月
+        </div>
+
+    </header>
+
+
+    <table class="calendar-table">
+
+        <thead>
+            <tr>
+                <th>月</th>
+                <th>火</th>
+                <th>水</th>
+                <th>木</th>
+                <th>金</th>
+                <th>土</th>
+                <th>日</th>
+            </tr>
+        </thead>
+
+
+        <tbody>
+
+        {% for week in calendar_data.weeks %}
+
+            <tr>
+
+            {% for day in week %}
+
+                {% if day == 0 %}
+
+                    <td class="empty-day"></td>
+
+                {% else %}
+
+                    <td>
+
+                        <div class="calendar-day">
+
+                            <div class="day-number">
+                                {{ day }}
+                            </div>
+
+
+                            <div class="calendar-tasks">
+
+                            {% for task in calendar_data.tasks_by_day.get(day, []) %}
+
+                                {% include "components/tasks/_calendar_task_item.html" %}
+
+                            {% endfor %}
+
+                            </div>
+
+                        </div>
+
+                    </td>
+
+                {% endif %}
+
+            {% endfor %}
+
+            </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</section>
