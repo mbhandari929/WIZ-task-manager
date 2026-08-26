@@ -1,0 +1,9 @@
+# Copy this file to production-env.ps1 outside Git and replace the values.
+$env:APP_ENV = "production"
+$env:SECRET_KEY = "replace-with-a-long-random-secret"
+$env:SESSION_COOKIE_SECURE = "1"
+$env:APP_TIMEZONE = "Asia/Tokyo"
+$env:MAX_LOGIN_ATTEMPTS = "5"
+$env:LOGIN_LOCKOUT_MINUTES = "15"
+$env:ALLOWED_HOSTS = "tasks.wiz.local,localhost"
+$env:DATABASE_URL = "sqlite:///C:/WIZ-Task-Data/tasks.db"
