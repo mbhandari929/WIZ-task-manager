@@ -13,6 +13,10 @@ from models.audit_log import AuditLog
 from models.task import Task
 from models.user import User
 from routes.admin_routes import admin_bp
+from routes.api_admin_routes import api_admin_bp
+from routes.api_system_routes import api_system_bp
+from routes.api_task_routes import api_task_bp
+from routes.api_user_routes import api_user_bp
 from routes.auth_routes import auth_bp
 from routes.comment_routes import comment_bp
 from routes.task_routes import task_bp
@@ -195,6 +199,10 @@ def create_app(test_config=None):
     app.register_blueprint(auth_bp)
     app.register_blueprint(comment_bp)
     app.register_blueprint(admin_bp)
+    app.register_blueprint(api_admin_bp)
+    app.register_blueprint(api_system_bp)
+    app.register_blueprint(api_task_bp)
+    app.register_blueprint(api_user_bp)
     app.register_blueprint(task_bp)
 
     app.cli.add_command(user_cli)

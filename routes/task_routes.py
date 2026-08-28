@@ -1,46 +1,29 @@
 from flask import Blueprint, redirect, render_template, request, url_for
-from sqlalchemy.orm import selectinload
 
-from models import db
-from models.task import Task
 from services.auth_session_service import get_current_user
 from services.comment_service import get_comments_for_task
 from services.task_service import (
+    create_task_record,
+    delete_task_record,
+    get_filtered_tasks,
     get_recent_activity,
+    get_task_by_id,
     get_task_calendar,
     get_task_summary,
     get_today_tasks,
     get_upcoming_deadlines,
+    get_valid_assignee,
     group_tasks_by_status,
+    normalize_task_filters,
+    update_task_record,
 )
-from services.user_service import (
-    get_all_users,
-    get_user_by_id,
-)
+from services.user_service import get_all_users
 from utils.auth_decorators import login_required
 from utils.task_permissions import can_manage_task
-from utils.task_validation import (
-    VALID_PRIORITIES,
-    VALID_STATUSES,
-    validate_task_form,
-)
+from utils.task_validation import validate_task_form
 
 
 task_bp = Blueprint("tasks", __name__)
-
-
-def get_valid_assignee(task_data):
-    assignee = get_user_by_id(
-        task_data["assignee_id"]
-    )
-
-    if assignee is None or not assignee.is_active:
-        return None, (
-            "選択した担当者が見つかりません。",
-            400,
-        )
-
-    return assignee, None
 
 
 def permission_denied():
@@ -52,56 +35,16 @@ def permission_denied():
 @task_bp.get("/")
 @login_required
 def task_list():
-    keyword = request.args.get(
-        "q",
-        "",
-    ).strip()
-    selected_priority = request.args.get(
-        "priority",
-        "",
-    ).strip()
-    selected_status = request.args.get(
-        "status",
-        "",
-    ).strip()
-
-    if (
-        selected_priority
-        and selected_priority not in VALID_PRIORITIES
-    ):
-        selected_priority = ""
-
-    if (
-        selected_status
-        and selected_status not in VALID_STATUSES
-    ):
-        selected_status = ""
-
-    query = Task.query.options(
-        selectinload(Task.comments)
+    keyword, selected_priority, selected_status = normalize_task_filters(
+        request.args.get("q", ""),
+        request.args.get("priority", ""),
+        request.args.get("status", ""),
     )
-
-    if keyword:
-        query = query.filter(
-            db.or_(
-                Task.title.contains(keyword),
-                Task.assignee.contains(keyword),
-            )
-        )
-
-    if selected_priority:
-        query = query.filter(
-            Task.priority == selected_priority
-        )
-
-    if selected_status:
-        query = query.filter(
-            Task.status == selected_status
-        )
-
-    tasks = query.order_by(
-        Task.created_at.desc()
-    ).all()
+    tasks = get_filtered_tasks(
+        keyword=keyword,
+        priority=selected_priority,
+        status=selected_status,
+    )
 
     return render_template(
         "index.html",
@@ -122,10 +65,7 @@ def task_list():
 @task_bp.get("/tasks/<int:task_id>")
 @login_required
 def task_detail(task_id):
-    task = db.session.get(
-        Task,
-        task_id,
-    )
+    task = get_task_by_id(task_id)
 
     if task is None:
         return (
@@ -136,25 +76,19 @@ def task_detail(task_id):
     return render_template(
         "task_detail.html",
         task=task,
-        comments=get_comments_for_task(
-            task.id
-        ),
+        comments=get_comments_for_task(task.id),
     )
 
 
 @task_bp.post("/tasks")
 @login_required
 def create_task():
-    task_data, error = validate_task_form(
-        request.form
-    )
+    task_data, error = validate_task_form(request.form)
 
     if error:
         return error
 
-    assignee, error = get_valid_assignee(
-        task_data
-    )
+    assignee, error = get_valid_assignee(task_data)
 
     if error:
         return error
@@ -162,31 +96,11 @@ def create_task():
     current_user = get_current_user()
 
     if current_user is None:
-        return redirect(
-            url_for("auth.login")
-        )
+        return redirect(url_for("auth.login"))
 
-    task = Task(
-        title=task_data["title"],
-        description=task_data["description"],
-        assignee=assignee.name,
-        assignee_id=assignee.id,
-        created_by_id=current_user.id,
-        priority=task_data["priority"],
-        status=task_data["status"],
-        due_date=task_data["due_date"],
-    )
+    create_task_record(task_data, current_user, assignee)
 
-    try:
-        db.session.add(task)
-        db.session.commit()
-    except Exception:
-        db.session.rollback()
-        raise
-
-    return redirect(
-        url_for("tasks.task_list")
-    )
+    return redirect(url_for("tasks.task_list"))
 
 
 @task_bp.route(
@@ -195,7 +109,7 @@ def create_task():
 )
 @login_required
 def edit_task(task_id):
-    task = db.session.get(Task, task_id)
+    task = get_task_by_id(task_id)
 
     if task is None:
         return (
@@ -205,10 +119,7 @@ def edit_task(task_id):
 
     current_user = get_current_user()
 
-    if not can_manage_task(
-        current_user,
-        task,
-    ):
+    if not can_manage_task(current_user, task):
         return permission_denied()
 
     if request.method == "GET":
@@ -218,43 +129,25 @@ def edit_task(task_id):
             users=get_all_users(active_only=True),
         )
 
-    task_data, error = validate_task_form(
-        request.form
-    )
+    task_data, error = validate_task_form(request.form)
 
     if error:
         return error
 
-    assignee, error = get_valid_assignee(
-        task_data
-    )
+    assignee, error = get_valid_assignee(task_data)
 
     if error:
         return error
 
-    task.title = task_data["title"]
-    task.description = task_data["description"]
-    task.assignee = assignee.name
-    task.assignee_id = assignee.id
-    task.priority = task_data["priority"]
-    task.status = task_data["status"]
-    task.due_date = task_data["due_date"]
+    update_task_record(task, task_data, assignee)
 
-    try:
-        db.session.commit()
-    except Exception:
-        db.session.rollback()
-        raise
-
-    return redirect(
-        url_for("tasks.task_list")
-    )
+    return redirect(url_for("tasks.task_list"))
 
 
 @task_bp.post("/tasks/<int:task_id>/delete")
 @login_required
 def delete_task(task_id):
-    task = db.session.get(Task, task_id)
+    task = get_task_by_id(task_id)
 
     if task is None:
         return (
@@ -264,19 +157,9 @@ def delete_task(task_id):
 
     current_user = get_current_user()
 
-    if not can_manage_task(
-        current_user,
-        task,
-    ):
+    if not can_manage_task(current_user, task):
         return permission_denied()
 
-    try:
-        db.session.delete(task)
-        db.session.commit()
-    except Exception:
-        db.session.rollback()
-        raise
+    delete_task_record(task)
 
-    return redirect(
-        url_for("tasks.task_list")
-    )
+    return redirect(url_for("tasks.task_list"))

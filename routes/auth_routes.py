@@ -216,6 +216,9 @@ def change_password():
     user = get_current_user()
 
     if user is None:
+        if request.is_json:
+            return {"message": "ログインが必要です。"}, 401
+
         return redirect(url_for("auth.login"))
 
     if request.method == "GET":
@@ -223,13 +226,32 @@ def change_password():
             "auth/change_password.html"
         )
 
+    request_data = _request_data()
+
+    if request.is_json and isinstance(request_data, dict):
+        request_data = {
+            "current_password": request_data.get(
+                "currentPassword",
+                "",
+            ),
+            "new_password": request_data.get(
+                "newPassword",
+                "",
+            ),
+            "confirm_password": request_data.get(
+                "confirmPassword",
+                "",
+            ),
+        }
+
     data, validation_error = (
-        validate_password_change_data(
-            request.form.to_dict()
-        )
+        validate_password_change_data(request_data)
     )
 
     if validation_error:
+        if request.is_json:
+            return {"message": validation_error}, 400
+
         return render_template(
             "auth/change_password.html",
             error_message=validation_error,
@@ -239,11 +261,14 @@ def change_password():
         user,
         data["current_password"],
     ):
+        message = "現在のパスワードが正しくありません。"
+
+        if request.is_json:
+            return {"message": message}, 400
+
         return render_template(
             "auth/change_password.html",
-            error_message=(
-                "現在のパスワードが正しくありません。"
-            ),
+            error_message=message,
         ), 400
 
     update_user_password(
@@ -251,6 +276,9 @@ def change_password():
         data["new_password"],
     )
     start_user_session(user)
+
+    if request.is_json:
+        return {"message": "パスワードを変更しました。"}, 200
 
     flash(
         "パスワードを変更しました。",
