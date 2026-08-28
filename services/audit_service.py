@@ -5,6 +5,15 @@ from models.audit_log import AuditLog
 
 
 AUDITED_ENDPOINTS = {
+    "api_admin.create_user_account": "USER_CREATE",
+    "api_admin.reset_password": "USER_PASSWORD_RESET",
+    "api_admin.update_role": "USER_ROLE_UPDATE",
+    "api_admin.update_status": "USER_STATUS_UPDATE",
+    "api_tasks.add_task_comment": "COMMENT_CREATE",
+    "api_tasks.create_task": "TASK_CREATE",
+    "api_tasks.delete_task_comment": "COMMENT_DELETE",
+    "api_tasks.delete_task_route": "TASK_DELETE",
+    "api_tasks.update_task": "TASK_UPDATE",
     "admin.create_user_account": "USER_CREATE",
     "admin.reset_password": "USER_PASSWORD_RESET",
     "admin.update_role": "USER_ROLE_UPDATE",
